@@ -11,3 +11,6 @@
 .game-shell .jump-btn:active{transform:scale(.94);background:#0055bf}
 .tool-card:active,.btn-primary:active,.btn-secondary:active{transform:translateY(1px)}
 @media(max-width:600px){.studio-top{padding-bottom:env(safe-area-inset-bottom)}.game-shell .joy-zone{bottom:max(18px,env(safe-area-inset-bottom))}.game-shell .jump-btn{bottom:max(29px,env(safe-area-inset-bottom))}}
+
+/* NovaPlay identity */
+.brand-mark{object-fit:cover;flex:none}
