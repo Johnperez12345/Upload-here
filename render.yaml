@@ -4,5 +4,5 @@ services:
     runtime: static
     branch: main
     autoDeployTrigger: commit
-    buildCommand: unzip -o BlockForge-Platform.zip -d .
+    buildCommand: echo "Static site ready"
     staticPublishPath: ./public
