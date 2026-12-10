@@ -5,4 +5,4 @@ services:
     branch: main
     autoDeployTrigger: commit
     buildCommand: unzip -o BlockForge-Platform.zip -d .
-    staticPublishPath: ./BlockForge-Platform/public
+    staticPublishPath: ./public
