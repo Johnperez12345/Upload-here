@@ -162,20 +162,29 @@ export function createAvatar(input) {
   }
 
   let phase = 0;
+  let idlePhase = 0;
   const lerpRot = (obj, target, k) => { obj.rotation.x += (target - obj.rotation.x) * k; };
 
-  /** Simple procedural walk / jump animation. Add emotes or tool-holding poses here. */
+  /** Procedural idle, walk/run and jump poses for the block avatar. */
   function animate(dt, speed, grounded) {
     const k = Math.min(1, dt * 14);
-    const amount = Math.min(speed / 11, 1);
-    if (grounded) {
-      phase += dt * (5 + 7 * amount);
-      const s = Math.sin(phase) * 0.85 * amount;
-      lerpRot(legL, s, k); lerpRot(legR, -s, k);
-      lerpRot(armL, -s, k); lerpRot(armR, s, k);
+    const amount = Math.min(speed / 13, 1);
+    if (grounded && amount > 0.04) {
+      phase += dt * (7 + 8 * amount);
+      const stride = Math.sin(phase) * (0.72 + amount * 0.16);
+      lerpRot(legL, stride, k); lerpRot(legR, -stride, k);
+      lerpRot(armL, -stride * 0.82, k); lerpRot(armR, stride * 0.82, k);
+      group.position.y = Math.abs(Math.sin(phase * 2)) * 0.055 * amount;
+    } else if (grounded) {
+      idlePhase += dt;
+      lerpRot(legL, 0, k); lerpRot(legR, 0, k);
+      lerpRot(armL, Math.sin(idlePhase * 1.7) * 0.025, k);
+      lerpRot(armR, -Math.sin(idlePhase * 1.7) * 0.025, k);
+      group.position.y = Math.sin(idlePhase * 2) * 0.018;
     } else {
-      lerpRot(legL, 0.35, k); lerpRot(legR, -0.2, k);
-      lerpRot(armL, -2.6, k); lerpRot(armR, -2.6, k);
+      group.position.y = 0;
+      lerpRot(legL, 0.28, k); lerpRot(legR, -0.18, k);
+      lerpRot(armL, -2.35, k); lerpRot(armR, -2.35, k);
     }
   }
 
