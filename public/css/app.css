@@ -33,3 +33,27 @@ html,body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,san
 .settings-note{font-size:11px;line-height:1.6;color:#777e88;padding:11px 2px;max-width:780px}
 .settings-row{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px 15px;background:#fff;border:1px solid #e5e7eb;border-bottom:0;color:#252a31}.settings-row:first-of-type{border-radius:10px 10px 0 0}.settings-row:last-child{border-bottom:1px solid #e5e7eb;border-radius:0 0 10px 10px}.settings-row b{display:block;font-size:13px}.settings-row small{display:block;font-size:10px;color:#7b818a;margin-top:4px}.settings-row>span:last-child{font-size:20px;color:#8b929c}.settings-link{text-decoration:none}
 @media(max-width:760px){.top-actions{display:flex;gap:5px}.settings-content{padding-top:24px}.settings-studio-card{align-items:flex-start;flex-wrap:wrap;padding:14px;gap:11px}.settings-studio-icon{width:42px;height:42px;flex-basis:42px;font-size:23px}.settings-studio-copy{width:calc(100% - 55px)}.settings-studio-card .primary-action{margin-left:53px}.settings-heading h1{font-size:26px}}
+
+/* Dark, mobile-first NovaPlay visual language inspired by game discovery apps */
+:root{color-scheme:dark;--bg:#17191f;--panel:#20232a;--panel2:#292d35;--line:#343943;--muted:#a3a8b2;--text:#f4f5f7;--blue:#e33b4b}
+html,body{background:#17191f;color:#f4f5f7}
+.topbar{background:#1c1f26;border-bottom-color:#30343d}
+.brand{color:#fff}.brand>span:last-child span{color:#f05260}.brand-mark{background:#e33b4b}
+.global-search{background:#292d35;border-color:#3a404b;color:#aeb4bf}.global-search input{color:#fff}
+.nav-btn{color:#b7bdc7}.nav-btn.active{background:#3a242a;color:#ff7781}
+.avatar-chip{background:#292d35;border-color:#3a404b;color:#f4f5f7}.avatar-mini{background:#e33b4b}
+.platform-sidebar{background:#1c1f26;border-right-color:#30343d}
+.side-label{color:#7f8794}.side-link{color:#d5d8de}.side-link.active{background:#3a242a;color:#ff7781}.side-link:hover{background:#292d35}
+.sidebar-note{border-top-color:#30343d;color:#858d9a}
+.platform-content{color:#f4f5f7}.welcome-row p,.feature-copy p{color:#b9c0cc}
+.primary-action,.btn-primary{background:#e33b4b;color:#fff}.primary-action:hover,.btn-primary:hover{background:#c92e3d}
+.feature-banner{background:linear-gradient(110deg,#351d27,#672631 62%,#a63743)}
+.feature-copy .eyebrow{color:#ffc3c8}.feature-banner .primary-action{background:#fff;color:#9f2633}
+.section-head h2,.game-info h3{color:#f4f5f7}.section-head span,.creator{color:#9ca3af}
+.game-card{background:#22252c;border-color:#363b45;box-shadow:none}.game-card:hover{border-color:#555d6a;box-shadow:0 7px 18px #0005}
+.game-info p{color:#a8afba}.btn-secondary{background:#30343d;color:#e5e7eb;border-color:#454b56}
+.empty-state{background:#22252c;border-color:#424955;color:#aeb5c0}
+.studio-page{background:#17191f}.studio-top,.studio-side{background:#20232a;border-color:#343943}.studio-name{color:#f4f5f7}.tool-card{background:#292d35;color:#e6e8ec;border-color:#414854}.viewport{background:#242a33}
+.modal{background:#22252c;color:#f4f5f7;border-color:#3b414c}.modal p{color:#b0b7c2}.modal input[type=text],.modal select{background:#17191f!important;color:#fff!important;border-color:#454b56!important}
+.settings-studio-card,.settings-row{background:#22252c;border-color:#3b414c;color:#f4f5f7}.settings-studio-icon{background:#3a242a;color:#ff7781}.settings-studio-copy p,.settings-row small,.settings-note{color:#a9b0bb}.settings-group-title{color:#929aa6}
+@media(max-width:760px){.platform-sidebar{background:#1c1f26;border-top-color:#343943}.side-link{color:#cbd0d8}.side-link.active{background:#3a242a;color:#ff7781}}
