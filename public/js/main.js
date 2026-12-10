@@ -11,7 +11,7 @@ let mode='play',tab='home',editor=null,runtime=null,currentQuery='';
 const navButtons=[...document.querySelectorAll('[data-mode]')];
 function setNav(){navButtons.forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));}
 function stopActive(){if(runtime){runtime.dispose();runtime=null;}if(editor){editor.dispose();editor=null;}}
-function switchMode(next){stopActive();mode=next;setNav();if(next==='play')renderLobby();else openStudio();}
+function switchMode(next){stopActive();mode=next;setNav();if(next==='settings')renderSettings();else renderLobby();}
 navButtons.forEach(b=>b.addEventListener('click',()=>switchMode(b.dataset.mode)));
 function startGame(map,playMode='play'){stopActive();mode='play';setNav();runtime=new GameRuntime({root:app,map,avatar:loadAvatar(),mode:playMode,onExit:()=>{runtime?.dispose();runtime=null;if(playMode==='test'){mode='studio';setNav();openStudio();}else renderLobby();}});runtime.start();}
 function gameCard(game){const thumb=renderMapThumbnail(game,480,270);const art=thumb?`style="background-image:url('${thumb}')"`:'';return `<article class="game-card"><div class="game-art ${!thumb?(game.id.includes('coin')?'art-coin':game.id.includes('lava')?'art-lava':''):''}" ${art}><span class="game-art-label">${esc(game.tag||'EXPERIENCE')}</span></div><div class="game-info"><h3>${esc(game.title||'Untitled World')}</h3><p>${esc(game.description||'Explore this NovaPlay experience.')}</p><div class="card-bottom"><span class="creator">by ${esc(game.author||'NovaPlay')}</span><div style="display:flex;gap:5px"><button class="btn-primary" data-play="${esc(game.id)}">Play</button>${!game.builtin?`<button class="btn-secondary" title="Delete game" data-delete="${esc(game.id)}">×</button>`:''}</div></div></div></article>`;}
@@ -30,7 +30,7 @@ function renderLobby(){
       <button class="side-link ${tab==='home'?'active':''}" data-tab="home"><span class="side-icon">⌂</span>Home</button>
       <button class="side-link ${tab==='discover'?'active':''}" data-tab="discover"><span class="side-icon">◫</span>Discover</button>
       <button class="side-link" data-tab="avatar"><span class="side-icon">◉</span>Avatar</button>
-      <div class="side-label">CREATE</div>
+      <div class="side-label">APP</div>
       <button class="side-link" data-tab="settings"><span class="side-icon">⚙</span>Settings</button>
       <div class="sidebar-note">NovaPlay Preview<br>Experiences are stored on this device.</div>
     </aside>
@@ -45,12 +45,12 @@ function renderLobby(){
   app.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Delete this published game from this device?')){deletePublishedGame(b.dataset.delete);renderLobby();}}));
   app.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;if(tab==='avatar'){avatarModal();tab='home';return;}if(tab==='settings'){renderSettings();return;}renderLobby();}));
   app.querySelectorAll('[data-mode-link]').forEach(b=>b.addEventListener('click',()=>switchMode('studio')));
-  app.querySelector('#create-world')?.addEventListener('click',()=>switchMode('studio'));
-  app.querySelector('#empty-create')?.addEventListener('click',()=>switchMode('studio'));
+  app.querySelector('#create-world')?.addEventListener('click',()=>renderSettings());
+  app.querySelector('#empty-create')?.addEventListener('click',()=>renderSettings());
   app.querySelector('#featured-play')?.addEventListener('click',()=>{const g=BUILTIN_GAMES[0];if(g)startGame(g);});
 }
 function renderSettings(){
-  stopActive();mode='play';tab='settings';setNav();
+  stopActive();mode='settings';tab='settings';setNav();
   app.innerHTML=['<div class="platform-shell"><aside class="platform-sidebar"><div class="side-label">MENU</div><button class="side-link" data-back-home><span class="side-icon">⌂</span>Home</button><button class="side-link" data-back-discover><span class="side-icon">◫</span>Discover</button><button class="side-link" data-open-avatar><span class="side-icon">◉</span>Avatar</button><button class="side-link active"><span class="side-icon">⚙</span>Settings</button><div class="sidebar-note">NovaPlay Preview<br>Studio powered by Rustudio</div></aside>',
   '<section class="platform-content settings-content"><div class="settings-heading"><div class="eyebrow">NOVAPLAY</div><h1>Settings</h1><p>Manage your app and creator workspace.</p></div>',
   '<section class="settings-group"><div class="settings-group-title">CREATOR</div><article class="settings-studio-card"><div class="settings-studio-icon">▧</div><div class="settings-studio-copy"><h2>Studio</h2><p>Open the Rustudio editor with Luau scripting, Explorer, Properties, Output and Play testing.</p><span class="settings-powered">POWERED BY RUSTUDIO · GPL-3.0</span></div><button class="primary-action" id="launch-rustudio">Open Studio</button></article><div class="settings-note">Studio opens the official Rustudio web editor in this app. Internet connection is required. Rustudio is independent and is not affiliated with Roblox.</div></section>',
