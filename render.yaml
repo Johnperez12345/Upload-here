@@ -4,5 +4,5 @@ services:
     runtime: static
     branch: main
     autoDeployTrigger: commit
-    buildCommand: echo "Static site ready"
+    buildCommand: echo "Serving extracted BlockForge static source"
     staticPublishPath: ./public
