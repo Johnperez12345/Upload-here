@@ -2,13 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#090d16"><title>NovaPlay — Play. Create. Explore.</title>
+  <meta name="theme-color" content="#f7f7f8"><title>NovaPlay — Play. Create. Explore.</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
   <link rel="stylesheet" href="./css/app.css">
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="#" aria-label="NovaPlay home"><img class="brand-mark" src="./assets/novaplay-mark.svg" alt=""><span>NOVA<span>PLAY</span></span></a><nav class="main-nav"><button class="nav-btn active" data-mode="play">Play</button><button class="nav-btn" data-mode="studio">Studio</button></nav><div class="top-actions"><span class="local-badge"><i></i> LOCAL PROFILE</span><button id="avatar-open" class="avatar-chip"><span class="avatar-mini">●</span><span>Avatar</span></button></div></header>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NovaPlay home"><img class="brand-mark" src="./assets/novaplay-mark.svg" alt=""><span>NOVA<span>PLAY</span></span></a>
+    <label class="global-search"><span>⌕</span><input id="global-search" type="search" placeholder="Search experiences" autocomplete="off"></label>
+    <nav class="main-nav"><button class="nav-btn active" data-mode="play">Discover</button><button class="nav-btn" data-mode="studio">Create</button></nav>
+    <div class="top-actions"><button id="avatar-open" class="avatar-chip"><span class="avatar-mini">●</span><span>Avatar</span></button></div>
+  </header>
   <main id="app" class="app-main"></main>
   <div id="modal-root"></div>
   <script type="module" src="./js/main.js"></script>
